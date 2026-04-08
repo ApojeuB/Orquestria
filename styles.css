@@ -1,0 +1,425 @@
+:root {
+  --bg: #11161c;
+  --panel: #1a232d;
+  --panel-soft: #223141;
+  --ink: #f6efe4;
+  --muted: #b8c3cf;
+  --line: #314354;
+  --gold: #d7a74d;
+  --accent: #6fd4bf;
+  --night: #5368c7;
+  --day: #f4c35a;
+  --draco: #d96b4f;
+  --necro: #7d88a9;
+  --adapt: #53b78e;
+  --sylva: #6fb16f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(111, 212, 191, 0.16), transparent 30%),
+    linear-gradient(180deg, #131a21 0%, #0d1116 100%);
+  color: var(--ink);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+.sidebar,
+.panel,
+.board-panel {
+  border: 1px solid var(--line);
+  background: rgba(26, 35, 45, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar {
+  padding: 18px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 20px;
+  align-self: start;
+}
+
+.panel,
+.board-panel {
+  border-radius: 22px;
+  padding: 16px;
+}
+
+.main-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.brand h1,
+.hero h2,
+.board-header h2,
+.panel h2 {
+  margin: 0;
+}
+
+.brand h1 {
+  font-size: 2.4rem;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--gold);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(217, 107, 79, 0.16), rgba(83, 183, 142, 0.12)),
+    rgba(20, 29, 37, 0.92);
+  border: 1px solid rgba(215, 167, 77, 0.22);
+}
+
+.hero-copy {
+  max-width: 420px;
+  color: var(--muted);
+}
+
+label,
+button,
+select {
+  font: inherit;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+select,
+button {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  background: var(--panel-soft);
+  color: var(--ink);
+}
+
+button {
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+}
+
+button.primary {
+  background: linear-gradient(135deg, #d7a74d, #b86d31);
+  color: #161311;
+  font-weight: 700;
+}
+
+button.secondary {
+  width: 100%;
+}
+
+button.ghost {
+  background: transparent;
+}
+
+.stats-grid,
+.player-configs,
+.faction-summary {
+  display: grid;
+  gap: 10px;
+}
+
+.stats-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.active-player-card,
+.selection-card,
+.battle-log,
+.faction-card,
+.player-config {
+  background: rgba(34, 49, 65, 0.7);
+  border: 1px solid rgba(73, 96, 119, 0.8);
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.faction-summary {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.faction-card h3,
+.selection-card h3 {
+  margin: 0 0 8px;
+}
+
+.faction-card p,
+.selection-card p,
+.battle-log p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.faction-card ul,
+.selection-card ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.faction-card.draco { border-color: rgba(217, 107, 79, 0.8); }
+.faction-card.necro { border-color: rgba(125, 136, 169, 0.8); }
+.faction-card.adapt { border-color: rgba(83, 183, 142, 0.8); }
+.faction-card.sylvarion { border-color: rgba(111, 177, 111, 0.8); }
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  justify-content: flex-end;
+}
+
+.terrain {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+
+.terrain.sanctuary { background: #d8c47d; }
+.terrain.forest { background: #4f8a57; }
+.terrain.ossuary { background: #8f8f9b; }
+.terrain.pinnacle { background: #7bb1e0; }
+.terrain.drake { background: #b26044; }
+.terrain.mutable { background: #3f9980; }
+.terrain.center { background: #9d6ad4; }
+
+.board {
+  display: grid;
+  gap: 8px;
+}
+
+.tile {
+  min-height: 112px;
+  border-radius: 18px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.tile:hover {
+  transform: translateY(-1px);
+  border-color: rgba(215, 167, 77, 0.7);
+}
+
+.tile-header,
+.unit-chip header,
+.selection-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.tile-name {
+  font-weight: 700;
+}
+
+.tile.sanctuary { background: linear-gradient(180deg, rgba(216, 196, 125, 0.18), rgba(39, 48, 57, 0.95)); }
+.tile.forest { background: linear-gradient(180deg, rgba(79, 138, 87, 0.22), rgba(34, 48, 41, 0.95)); }
+.tile.ossuary { background: linear-gradient(180deg, rgba(143, 143, 155, 0.18), rgba(46, 43, 53, 0.95)); }
+.tile.pinnacle { background: linear-gradient(180deg, rgba(123, 177, 224, 0.2), rgba(34, 45, 56, 0.95)); }
+.tile.drake { background: linear-gradient(180deg, rgba(178, 96, 68, 0.22), rgba(57, 34, 30, 0.95)); }
+.tile.mutable { background: linear-gradient(180deg, rgba(63, 153, 128, 0.22), rgba(30, 53, 48, 0.95)); }
+.tile.center { background: linear-gradient(180deg, rgba(157, 106, 212, 0.22), rgba(45, 34, 56, 0.95)); }
+
+.tile.selected,
+.unit-chip.selected {
+  box-shadow: 0 0 0 2px rgba(215, 167, 77, 0.9);
+}
+
+.tile.owner-team-1 { border-color: rgba(217, 107, 79, 0.7); }
+.tile.owner-team-2 { border-color: rgba(111, 177, 111, 0.7); }
+.tile.owner-team-3 { border-color: rgba(83, 183, 142, 0.7); }
+.tile.owner-team-4 { border-color: rgba(123, 177, 224, 0.7); }
+
+.unit-list {
+  display: grid;
+  gap: 8px;
+}
+
+.unit-chip {
+  border-radius: 14px;
+  padding: 8px;
+  background: rgba(14, 19, 24, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.unit-chip.player-1 { border-left: 4px solid var(--draco); }
+.unit-chip.player-2 { border-left: 4px solid var(--sylva); }
+.unit-chip.player-3 { border-left: 4px solid var(--adapt); }
+.unit-chip.player-4 { border-left: 4px solid #7bb1e0; }
+.unit-chip.neutral { border-left: 4px solid var(--gold); }
+
+.unit-chip small,
+.tile small {
+  color: var(--muted);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions.single-column {
+  grid-template-columns: 1fr;
+}
+
+.card-entry {
+  border-radius: 14px;
+  padding: 10px;
+  background: rgba(18, 24, 31, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.card-entry h4 {
+  margin: 0;
+}
+
+.actions button:disabled,
+#end-turn:disabled,
+#start-game:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.battle-log {
+  max-height: 260px;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.battle-entry {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(18, 24, 31, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.resource-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.terrain-draft-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+.night-banner {
+  color: var(--night);
+}
+
+.day-banner {
+  color: var(--day);
+}
+
+@media (max-width: 1200px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .board-header,
+  .hero {
+    flex-direction: column;
+  }
+
+  .legend {
+    justify-content: flex-start;
+  }
+}

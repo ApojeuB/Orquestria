@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orquestria: Eclipse dos Reinos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <p class="eyebrow">Web Strategy Prototype</p>
+        <h1>Orquestria</h1>
+        <p class="subtitle">Eclipse dos Reinos</p>
+      </div>
+
+      <section class="panel">
+        <h2>Nova Partida</h2>
+        <label>
+          Modo
+          <select id="mode-select"></select>
+        </label>
+        <div id="player-configs" class="player-configs"></div>
+        <button id="start-game" class="primary">Iniciar Confronto</button>
+      </section>
+
+      <section class="panel">
+        <h2>Conta</h2>
+        <div id="auth-panel" class="selection-card"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Sala Online</h2>
+        <div id="room-panel" class="selection-card"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Boosters</h2>
+        <div id="booster-panel" class="selection-card"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Estado da Rodada</h2>
+        <div class="stats-grid">
+          <div><span class="label">Ciclo</span><strong id="cycle-label">Dia</strong></div>
+          <div><span class="label">Rodada</span><strong id="round-label">1</strong></div>
+          <div><span class="label">Turno</span><strong id="turn-label">-</strong></div>
+          <div><span class="label">Evento</span><strong id="event-label">-</strong></div>
+        </div>
+        <button id="end-turn" class="secondary">Encerrar Turno</button>
+      </section>
+
+      <section class="panel">
+        <h2>Jogador Ativo</h2>
+        <div id="active-player-card" class="active-player-card"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Cartas</h2>
+        <div id="hand-panel" class="selection-card">
+          <p>O mini-deck tático será exibido aqui.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Seleção</h2>
+        <div id="selection-card" class="selection-card">
+          <p>Selecione uma unidade ou território para ver detalhes e ações.</p>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main-stage">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Facções jogáveis</p>
+          <h2>Quatro reinos, quatro filosofias, um ciclo impossível de ignorar.</h2>
+        </div>
+        <div class="hero-copy">
+          <p>
+            Construa tropas, evolua soldados em variantes marciais e místicas,
+            dispute santuários, sobreviva ao Dia e abuse da Noite.
+          </p>
+        </div>
+      </section>
+
+      <section id="faction-summary" class="faction-summary"></section>
+
+      <section class="board-panel">
+        <div class="board-header">
+          <div>
+            <p class="eyebrow">Campo de batalha</p>
+            <h2 id="board-title">Mapa Tático</h2>
+          </div>
+          <div class="legend">
+            <span><i class="terrain sanctuary"></i>Santuário</span>
+            <span><i class="terrain forest"></i>Floresta Viva</span>
+            <span><i class="terrain ossuary"></i>Ossário</span>
+            <span><i class="terrain pinnacle"></i>Pináculo</span>
+            <span><i class="terrain drake"></i>Covil Dracônico</span>
+            <span><i class="terrain mutable"></i>Fenda Mutável</span>
+            <span><i class="terrain center"></i>Núcleo Central</span>
+          </div>
+        </div>
+        <div id="board" class="board"></div>
+      </section>
+
+      <section class="panel bottom-panel">
+        <div class="panel-header">
+          <h2>Registro de Batalha</h2>
+          <button id="clear-log" class="ghost">Limpar</button>
+        </div>
+        <div id="battle-log" class="battle-log"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="player-config-template">
+    <div class="player-config">
+      <label>
+        Jogador <span class="player-index"></span>
+        <select class="faction-select"></select>
+      </label>
+      <label>
+        Build do Mago
+        <select class="mage-build-select"></select>
+      </label>
+        <label>
+          Skill
+          <select class="principal-skill-select"></select>
+        </label>
+        <label>
+          Item
+          <select class="mage-item-select"></select>
+        </label>
+        <label>
+          Familiar
+          <select class="mage-familiar-select"></select>
+        </label>
+      <div class="terrain-draft-preview"></div>
+      <button type="button" class="ghost reroll-terrains">Ressortear 3 terrenos</button>
+    </div>
+  </template>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "orquestria-online",
+  "version": "1.1.0-alpha",
+  "private": true,
+  "description": "Orquestria online com autenticacao e salas compartilhadas.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
