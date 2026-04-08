@@ -89,6 +89,10 @@ Observacao:
 Ja avancado:
 - separar frontend e logica
 - trocar snapshot por acoes online
+- banco real base em SQLite
+- trilha de auditoria inicial
+- servicos de backend
+- base de testes de regras centrais
 
 Proximo bloco recomendado:
 - estabilizar regras e estado
